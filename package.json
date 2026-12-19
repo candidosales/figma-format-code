@@ -4,8 +4,8 @@
   "description": "A Figma plugin designed to allow you to format and syntax highlighting code",
   "main": "code.js",
   "scripts": {
-    "dev": "concurrently -n plugin,ui \"npm run build:plugin -- --watch\" \"vite\"",
-    "build": "npm run build:ui && npm run build:plugin",
+    "dev": "concurrently -n plugin,ui \"bun run build:plugin --watch\" \"vite\"",
+    "build": "bun run build:ui && bun run build:plugin",
     "build:plugin": "esbuild src/code.ts --bundle --outfile=dist/code.js --target=es6",
     "build:ui": "vite build",
     "preview": "vite preview",
@@ -39,5 +39,6 @@
     "vite": "8.4.4",
     "vite-plugin-singlefile": "2.3.3",
     "vitest": "^4.1.10"
-  }
+  },
+  "packageManager": "bun@1.5.0"
 }
