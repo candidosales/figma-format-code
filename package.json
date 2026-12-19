@@ -7,14 +7,14 @@
     "dev": "concurrently -n plugin,ui \"bun run build:plugin --watch\" \"vite\"",
     "build": "bun run build:ui && bun run build:plugin",
     "build:plugin": "esbuild src/code.ts --bundle --outfile=dist/code.js --target=es6",
-    "build:ui": "vite build",
-    "preview": "vite preview",
-    "tsc": "oxlint --type-aware --type-check",
-    "prettier": "prettier --write ./**/*",
-    "lint": "oxlint .",
-    "lint:fix": "oxlint --fix .",
-    "test": "vitest run",
-    "test:watch": "vitest"
+    "build:ui": "vp build",
+    "preview": "vp preview",
+    "tsc": "vp lint --type-aware --type-check",
+    "prettier": "vp fmt ./**/*",
+    "lint": "vp lint .",
+    "lint:fix": "vp lint --fix .",
+    "test": "vp test run",
+    "test:watch": "vp test"
   },
   "author": "Candido Sales Gomes <candidosg@gmail.com>",
   "license": "MIT",
@@ -32,13 +32,14 @@
     "@typescript/native": "npm:typescript@^7.0.2",
     "concurrently": "9.2.1",
     "esbuild": "0.27.3",
-    "oxlint": "1.78.0",
-    "oxlint-tsgolint": "7.0.2001",
     "sass": "1.97.3",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "vite": "8.4.4",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
     "vite-plugin-singlefile": "2.3.3",
-    "vitest": "^4.1.10"
+    "vite-plus": "1.11.1"
   },
-  "packageManager": "bun@1.5.0"
+  "packageManager": "bun@1.5.0",
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001"
+  }
 }

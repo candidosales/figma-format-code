@@ -1,11 +1,13 @@
-import { describe, it, expect, beforeAll } from 'vitest';
+import { describe, it, expect, beforeAll } from 'vite-plus/test';
 import { formatCode } from './format-code';
 import { FormatSupported } from './constants';
 
 // formatCode posts a message to `parent` on prettier errors, which only
 // exists in a browser context. Stub it for the Node test environment.
 beforeAll(() => {
-  (globalThis as { parent?: { postMessage: (...args: unknown[]) => void } }).parent = {
+  (
+    globalThis as { parent?: { postMessage: (...args: unknown[]) => void } }
+  ).parent = {
     postMessage: () => {},
   };
 });
@@ -13,7 +15,7 @@ beforeAll(() => {
 describe('formatCode', () => {
   it('returns an error when no data is provided', async () => {
     const result = await formatCode(
-      undefined as unknown as Parameters<typeof formatCode>[0]
+      undefined as unknown as Parameters<typeof formatCode>[0],
     );
     expect(result).toEqual({ formatCode: '', error: 'No data provided' });
   });

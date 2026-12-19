@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'vite-plus/test';
 import {
   escapeHtml,
   revertEscapeHtml,
@@ -9,7 +9,7 @@ import {
 describe('escapeHtml', () => {
   it('escapes all special characters', () => {
     expect(escapeHtml(`<div class="a" id='b'>A & B</div>`)).toBe(
-      '&lt;div class=&quot;a&quot; id=&#039;b&#039;&gt;A &amp; B&lt;/div&gt;'
+      '&lt;div class=&quot;a&quot; id=&#039;b&#039;&gt;A &amp; B&lt;/div&gt;',
     );
   });
 
@@ -22,8 +22,8 @@ describe('revertEscapeHtml', () => {
   it('reverts all escaped entities', () => {
     expect(
       revertEscapeHtml(
-        '&lt;div class=&quot;a&quot; id=&#039;b&#039;&gt;A &amp; B&lt;/div&gt;'
-      )
+        '&lt;div class=&quot;a&quot; id=&#039;b&#039;&gt;A &amp; B&lt;/div&gt;',
+      ),
     ).toBe(`<div class="a" id='b'>A & B</div>`);
   });
 
