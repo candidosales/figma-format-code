@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'vite-plus/test';
 import { detectLanguage } from './detect-language';
 import { FormatSupported } from './constants';
 
@@ -16,20 +16,20 @@ describe('detectLanguage', () => {
 
   it('detects CSS', () => {
     expect(detectLanguage('.foo { color: red; margin: 0 auto; }')).toBe(
-      FormatSupported.CSS
+      FormatSupported.CSS,
     );
   });
 
   it('detects Python', () => {
     expect(
-      detectLanguage('def add(a, b):\n    return a + b\n\nprint(add(1, 2))')
+      detectLanguage('def add(a, b):\n    return a + b\n\nprint(add(1, 2))'),
     ).toBe(FormatSupported.PYTHON);
   });
 
   it('detects HTML', () => {
-    expect(
-      detectLanguage('<html><body><h1>Hi</h1></body></html>')
-    ).toBe(FormatSupported.HTML);
+    expect(detectLanguage('<html><body><h1>Hi</h1></body></html>')).toBe(
+      FormatSupported.HTML,
+    );
   });
 
   it('returns null for a language flourite cannot classify', () => {

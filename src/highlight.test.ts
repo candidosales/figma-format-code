@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'vite-plus/test';
 import { highlight, SHIKI_THEMES } from './highlight';
 
 describe('highlight', () => {
@@ -9,7 +9,12 @@ describe('highlight', () => {
   });
 
   it('adds a line-numbers class when requested', async () => {
-    const html = await highlight('const a = 1;', 'javascript', 'github-dark', true);
+    const html = await highlight(
+      'const a = 1;',
+      'javascript',
+      'github-dark',
+      true,
+    );
     expect(html).toContain('<pre class="shiki with-line-numbers');
   });
 
