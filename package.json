@@ -29,7 +29,7 @@
   "devDependencies": {
     "@figma/eslint-plugin-figma-plugins": "1.0.0",
     "@figma/plugin-typings": "1.133.0",
-    "@typescript/native": "npm:typescript@^7.0.2",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "concurrently": "9.2.1",
     "esbuild": "0.27.3",
     "sass": "1.97.3",
